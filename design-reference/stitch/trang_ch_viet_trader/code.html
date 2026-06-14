@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Trading Terminal - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#b2c5ff",
+                        "outline-variant": "#424654",
+                        "surface-bright": "#373941",
+                        "surface-dim": "#11131b",
+                        "primary-fixed": "#dae2ff",
+                        "on-primary-container": "#000417",
+                        "on-primary-fixed-variant": "#0040a1",
+                        "tertiary-fixed": "#ffdbcb",
+                        "on-error-container": "#ffdad6",
+                        "surface-container": "#1d1f27",
+                        "inverse-surface": "#e1e2ed",
+                        "on-secondary-fixed": "#171c23",
+                        "inverse-primary": "#0055d3",
+                        "tertiary": "#ffb692",
+                        "surface-container-high": "#272a32",
+                        "tertiary-container": "#c65400",
+                        "on-error": "#690005",
+                        "error-container": "#93000a",
+                        "background": "#11131b",
+                        "secondary-fixed": "#dee2ec",
+                        "on-background": "#e1e2ed",
+                        "on-tertiary": "#552000",
+                        "surface-container-highest": "#32343d",
+                        "secondary-container": "#42474f",
+                        "on-secondary": "#2c3138",
+                        "surface-container-low": "#191b23",
+                        "primary-container": "#2e6ff2",
+                        "on-secondary-fixed-variant": "#42474f",
+                        "surface-container-lowest": "#0c0e15",
+                        "on-primary": "#002b73",
+                        "surface-tint": "#b2c5ff",
+                        "on-tertiary-fixed": "#341100",
+                        "on-primary-fixed": "#001848",
+                        "error": "#ffb4ab",
+                        "on-secondary-container": "#b1b5bf",
+                        "inverse-on-surface": "#2e3038",
+                        "outline": "#8c90a0",
+                        "surface-variant": "#32343d",
+                        "on-surface": "#e1e2ed",
+                        "primary": "#b2c5ff",
+                        "on-tertiary-fixed-variant": "#793100",
+                        "on-surface-variant": "#c2c6d7",
+                        "surface": "#11131b",
+                        "secondary": "#c2c7d0",
+                        "tertiary-fixed-dim": "#ffb692",
+                        "secondary-fixed-dim": "#c2c7d0",
+                        "on-tertiary-container": "#0e0200",
+                        "up": "#10b981",
+                        "down": "#ef4444"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "component_gap": "12px",
+                        "topbar_height": "56px",
+                        "gutter": "16px",
+                        "container_padding": "24px",
+                        "sidebar_width": "240px"
+                    },
+                    "fontFamily": {
+                        "mono-data": ["Be Vietnam Pro"],
+                        "body-md": ["Be Vietnam Pro"],
+                        "title-sm": ["Be Vietnam Pro"],
+                        "display-lg": ["Be Vietnam Pro"],
+                        "label-xs": ["Be Vietnam Pro"],
+                        "headline-md": ["Be Vietnam Pro"],
+                        "body-sm": ["Be Vietnam Pro"]
+                    },
+                    "fontSize": {
+                        "mono-data": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "title-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-xs": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #0C0F14; /* Brand Level 0 Background */
+            color: #e1e2ed;
+        }
+        .pane-border {
+            border: 1px solid #232B36;
+        }
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+        .material-symbols-outlined {
+            font-size: 20px;
+            vertical-align: middle;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #11131b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #424654;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8c90a0;
+        }
+    </style>
+</head>
+<body class="overflow-hidden">
+<!-- TopNavBar Shell -->
+<header class="bg-surface-dim fixed top-0 left-0 right-0 h-14 flex justify-between items-center px-4 w-full z-50 border-b border-outline-variant">
+<div class="flex items-center gap-6">
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">Trading Terminal</h1>
+<div class="hidden md:flex bg-surface-container-lowest border border-outline-variant px-3 py-1 rounded-lg items-center gap-2 w-64">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-full p-0 text-on-surface placeholder-outline" placeholder="Tìm mã chứng khoán..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-highest transition-colors rounded-full relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-primary rounded-full"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-highest transition-colors rounded-full">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User Avatar" data-alt="Close-up studio portrait of a professional male trader looking confident, soft cinematic lighting, high-tech office background blurred, ultra-modern and clean professional photography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqMUIkeF7PGP2-8Cj1Ia16kAQHs6TceCk82MUHbRx_khWK71FM_xjnV1IqLTCECm3cO1WF0q-9eJKMt4NDHPv0H4P2oIXhqEHURxVCoPw18shaNCdVnCje2emA1cPVitiyFi7QOQMaBslYjJ9mvdw2m__A0TzcjSoHB3RnaCXJo6_4FDgUTAGKinYMl9KRl7NNvboepzHX_AM9JtvItzmRBd5NFUFh_FSgpR6FKnjoiKcfdo1QhdHbO0KF_xCK0R17MBNakedBKQg"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar Shell -->
+<nav class="fixed left-0 top-0 h-screen w-60 pt-14 flex flex-col bg-surface-container-low border-r border-outline-variant z-40 hidden md:flex">
+<div class="px-4 py-6">
+<h2 class="font-title-sm text-title-sm text-primary">Terminal v1.0</h2>
+<p class="text-label-xs font-label-xs text-outline-variant">Market Live</p>
+</div>
+<div class="flex-1 overflow-y-auto space-y-1 px-2">
+<!-- Active: Trang chủ -->
+<div class="bg-secondary-container text-on-secondary-container border-l-4 border-primary flex items-center gap-3 px-3 py-2.5 rounded-r cursor-pointer">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-xs text-label-xs">Trang chủ</span>
+</div>
+<div class="text-on-surface-variant hover:bg-surface-container-high flex items-center gap-3 px-3 py-2.5 rounded cursor-pointer transition-all duration-150">
+<span class="material-symbols-outlined">grid_view</span>
+<span class="font-label-xs text-label-xs">Bảng giá</span>
+</div>
+<div class="text-on-surface-variant hover:bg-surface-container-high flex items-center gap-3 px-3 py-2.5 rounded cursor-pointer transition-all duration-150">
+<span class="material-symbols-outlined">insights</span>
+<span class="font-label-xs text-label-xs">Tín hiệu</span>
+</div>
+<div class="text-on-surface-variant hover:bg-surface-container-high flex items-center gap-3 px-3 py-2.5 rounded cursor-pointer transition-all duration-150">
+<span class="material-symbols-outlined">psychology</span>
+<span class="font-label-xs text-label-xs">Chiến lược</span>
+</div>
+<div class="text-on-surface-variant hover:bg-surface-container-high flex items-center gap-3 px-3 py-2.5 rounded cursor-pointer transition-all duration-150">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label-xs text-label-xs">Backtest</span>
+</div>
+<div class="text-on-surface-variant hover:bg-surface-container-high flex items-center gap-3 px-3 py-2.5 rounded cursor-pointer transition-all duration-150">
+<span class="material-symbols-outlined">notifications_active</span>
+<span class="font-label-xs text-label-xs">Cảnh báo</span>
+</div>
+<div class="text-on-surface-variant hover:bg-surface-container-high flex items-center gap-3 px-3 py-2.5 rounded cursor-pointer transition-all duration-150">
+<span class="material-symbols-outlined">list_alt</span>
+<span class="font-label-xs text-label-xs">Sổ lệnh</span>
+</div>
+<div class="text-on-surface-variant hover:bg-surface-container-high flex items-center gap-3 px-3 py-2.5 rounded cursor-pointer transition-all duration-150">
+<span class="material-symbols-outlined">star</span>
+<span class="font-label-xs text-label-xs">Watchlist</span>
+</div>
+</div>
+</nav>
+<!-- Main Content Workspace -->
+<main class="ml-0 md:ml-60 mt-14 mb-10 h-[calc(100vh-56px-40px)] overflow-y-auto bg-background p-4 space-y-4">
+<!-- Top Row: KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+<div class="bg-surface-container border border-outline-variant p-4 rounded-xl flex flex-col justify-between hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-start">
+<span class="text-label-xs font-label-xs text-outline uppercase tracking-wider">Lãi/lỗ thực hiện</span>
+<span class="material-symbols-outlined text-up">payments</span>
+</div>
+<div class="mt-2">
+<h3 class="text-up font-display-lg text-display-lg tabular-nums">+5.200.000 ₫</h3>
+<p class="text-label-xs text-outline-variant mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span> +12% so với tuần trước
+                    </p>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant p-4 rounded-xl flex flex-col justify-between hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-start">
+<span class="text-label-xs font-label-xs text-outline uppercase tracking-wider">vs VN-Index</span>
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+<div class="mt-2">
+<h3 class="text-on-surface font-display-lg text-display-lg tabular-nums">+3,1%</h3>
+<p class="text-label-xs text-outline-variant mt-1">Alpha tích cực so với thị trường</p>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant p-4 rounded-xl flex flex-col justify-between hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-start">
+<span class="text-label-xs font-label-xs text-outline uppercase tracking-wider">Lệnh đang mở</span>
+<span class="material-symbols-outlined text-tertiary">inventory_2</span>
+</div>
+<div class="mt-2">
+<h3 class="text-on-surface font-display-lg text-display-lg tabular-nums">3</h3>
+<p class="text-label-xs text-outline-variant mt-1">Đang theo dõi 2 điểm chốt lời</p>
+</div>
+</div>
+<div class="bg-surface-container border border-outline-variant p-4 rounded-xl flex flex-col justify-between hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-start">
+<span class="text-label-xs font-label-xs text-outline uppercase tracking-wider">Discipline TB</span>
+<span class="material-symbols-outlined text-secondary">security</span>
+</div>
+<div class="mt-2">
+<h3 class="text-on-surface font-display-lg text-display-lg tabular-nums">78/100</h3>
+<div class="w-full bg-outline-variant h-1.5 rounded-full mt-2 overflow-hidden">
+<div class="bg-primary h-full" style="width: 78%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Grid Row 1: Signals & Alerts -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+<!-- Left Card (Large): Signals -->
+<div class="lg:col-span-2 bg-surface-container border border-outline-variant rounded-xl overflow-hidden flex flex-col h-[400px]">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<h4 class="font-title-sm text-title-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">bolt</span>
+                        Tín hiệu mới hôm nay
+                    </h4>
+<button class="text-primary font-label-xs text-label-xs hover:underline">Xem tất cả</button>
+</div>
+<div class="flex-1 overflow-y-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-lowest text-outline text-label-xs uppercase sticky top-0 z-10">
+<tr>
+<th class="p-3 font-semibold">Mã</th>
+<th class="p-3 font-semibold">Chiến lược</th>
+<th class="p-3 font-semibold">Hành động</th>
+<th class="p-3 font-semibold">Tiềm năng</th>
+<th class="p-3 font-semibold text-right">Trend</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<tr class="hover:bg-surface-container-high transition-colors cursor-pointer group">
+<td class="p-3 font-bold text-on-surface tabular-nums">SSI</td>
+<td class="p-3 text-body-sm text-on-surface-variant">Breakout MA200</td>
+<td class="p-3">
+<span class="bg-up/10 text-up px-2 py-0.5 rounded text-[10px] font-bold uppercase">MUA</span>
+</td>
+<td class="p-3 text-up font-mono-data text-mono-data tabular-nums">+15.5%</td>
+<td class="p-3 text-right">
+<div class="inline-block w-16 h-6">
+<canvas class="sparkline-up w-full h-full"></canvas>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors cursor-pointer group">
+<td class="p-3 font-bold text-on-surface tabular-nums">HPG</td>
+<td class="p-3 text-body-sm text-on-surface-variant">Pocket Pivot</td>
+<td class="p-3">
+<span class="bg-up/10 text-up px-2 py-0.5 rounded text-[10px] font-bold uppercase">MUA</span>
+</td>
+<td class="p-3 text-up font-mono-data text-mono-data tabular-nums">+8.2%</td>
+<td class="p-3 text-right">
+<div class="inline-block w-16 h-6">
+<canvas class="sparkline-up w-full h-full"></canvas>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors cursor-pointer group">
+<td class="p-3 font-bold text-on-surface tabular-nums">VNM</td>
+<td class="p-3 text-body-sm text-on-surface-variant">Mean Reversion</td>
+<td class="p-3">
+<span class="bg-down/10 text-down px-2 py-0.5 rounded text-[10px] font-bold uppercase">BÁN</span>
+</td>
+<td class="p-3 text-down font-mono-data text-mono-data tabular-nums">-4.0%</td>
+<td class="p-3 text-right">
+<div class="inline-block w-16 h-6">
+<canvas class="sparkline-down w-full h-full"></canvas>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors cursor-pointer group">
+<td class="p-3 font-bold text-on-surface tabular-nums">MWG</td>
+<td class="p-3 text-body-sm text-on-surface-variant">Volume Spike</td>
+<td class="p-3">
+<span class="bg-up/10 text-up px-2 py-0.5 rounded text-[10px] font-bold uppercase">MUA</span>
+</td>
+<td class="p-3 text-up font-mono-data text-mono-data tabular-nums">+12.1%</td>
+<td class="p-3 text-right">
+<div class="inline-block w-16 h-6">
+<canvas class="sparkline-up w-full h-full"></canvas>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right Card (Small): Alerts -->
+<div class="bg-surface-container border border-outline-variant rounded-xl overflow-hidden flex flex-col h-[400px]">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<h4 class="font-title-sm text-title-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">notifications_active</span>
+                        Cảnh báo chưa đọc
+                    </h4>
+<span class="bg-error/20 text-error px-2 py-0.5 rounded-full text-[10px] font-bold">4 MỚI</span>
+</div>
+<div class="flex-1 overflow-y-auto p-2 space-y-2">
+<div class="p-3 rounded-lg bg-surface-container-low border-l-4 border-up hover:bg-surface-container-high cursor-pointer transition-all">
+<div class="flex justify-between items-start">
+<span class="font-bold text-on-surface text-body-sm">SSI chạm chốt lời</span>
+<span class="text-[10px] text-outline tabular-nums">10:45</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-1">Giá hiện tại 34.5, đạt mục tiêu Target 1 (+15%).</p>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low border-l-4 border-down hover:bg-surface-container-high cursor-pointer transition-all">
+<div class="flex justify-between items-start">
+<span class="font-bold text-on-surface text-body-sm">VNM thủng MA50</span>
+<span class="text-[10px] text-outline tabular-nums">09:15</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-1">Gãy nền hỗ trợ cứng, khuyến nghị hạ tỷ trọng.</p>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-low border-l-4 border-primary hover:bg-surface-container-high cursor-pointer transition-all">
+<div class="flex justify-between items-start">
+<span class="font-bold text-on-surface text-body-sm">FPT Volume đột biến</span>
+<span class="text-[10px] text-outline tabular-nums">Hôm qua</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-1">Khối lượng vượt 200% trung bình 20 phiên.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Grid Row 2: Active Orders & Watchlist -->
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-4">
+<!-- Left Card: Active Orders -->
+<div class="lg:col-span-3 bg-surface-container border border-outline-variant rounded-xl overflow-hidden flex flex-col min-h-[300px]">
+<div class="p-4 border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
+<h4 class="font-title-sm text-title-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary">list_alt</span>
+                        Lệnh đang mở
+                    </h4>
+</div>
+<div class="flex-1 overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-surface-container-lowest text-outline text-label-xs uppercase">
+<tr>
+<th class="p-3 font-semibold">Mã</th>
+<th class="p-3 font-semibold">Giá vốn</th>
+<th class="p-3 font-semibold">Giá hiện tại</th>
+<th class="p-3 font-semibold">P&amp;L tạm tính</th>
+<th class="p-3 font-semibold">Khoảng cách Stoploss</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/30">
+<tr>
+<td class="p-3 font-bold text-on-surface">SSI</td>
+<td class="p-3 text-body-sm tabular-nums">31.20</td>
+<td class="p-3 text-body-sm tabular-nums text-up">34.50</td>
+<td class="p-3"><span class="text-up font-bold tabular-nums">+10.57%</span></td>
+<td class="p-3 text-body-sm tabular-nums">11.4%</td>
+</tr>
+<tr>
+<td class="p-3 font-bold text-on-surface">HPG</td>
+<td class="p-3 text-body-sm tabular-nums">26.85</td>
+<td class="p-3 text-body-sm tabular-nums text-up">27.20</td>
+<td class="p-3"><span class="text-up font-bold tabular-nums">+1.30%</span></td>
+<td class="p-3 text-body-sm tabular-nums">4.2%</td>
+</tr>
+<tr>
+<td class="p-3 font-bold text-on-surface">VIC</td>
+<td class="p-3 text-body-sm tabular-nums">45.00</td>
+<td class="p-3 text-body-sm tabular-nums text-down">44.15</td>
+<td class="p-3"><span class="text-down font-bold tabular-nums">-1.89%</span></td>
+<td class="p-3 text-body-sm tabular-nums text-error">1.5%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right Card: Watchlist -->
+<div class="bg-surface-container border border-outline-variant rounded-xl overflow-hidden flex flex-col h-full">
+<div class="p-4 border-b border-outline-variant bg-surface-container-low">
+<h4 class="font-title-sm text-title-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">star</span>
+                        Watchlist
+                    </h4>
+</div>
+<div class="flex-1 overflow-y-auto divide-y divide-outline-variant/30">
+<div class="p-3 flex justify-between items-center hover:bg-surface-container-high transition-colors">
+<div>
+<div class="font-bold text-on-surface text-body-sm">VN-INDEX</div>
+<div class="text-[10px] text-outline uppercase">Chỉ số</div>
+</div>
+<div class="text-right">
+<div class="font-bold tabular-nums text-up">1,245.62</div>
+<div class="text-[10px] text-up font-bold">+0.82%</div>
+</div>
+</div>
+<div class="p-3 flex justify-between items-center hover:bg-surface-container-high transition-colors">
+<div>
+<div class="font-bold text-on-surface text-body-sm">HPG</div>
+<div class="text-[10px] text-outline uppercase">Thép</div>
+</div>
+<div class="text-right">
+<div class="font-bold tabular-nums text-up">27.20</div>
+<div class="text-[10px] text-up font-bold">+1.2%</div>
+</div>
+</div>
+<div class="p-3 flex justify-between items-center hover:bg-surface-container-high transition-colors">
+<div>
+<div class="font-bold text-on-surface text-body-sm">FPT</div>
+<div class="text-[10px] text-outline uppercase">Công nghệ</div>
+</div>
+<div class="text-right">
+<div class="font-bold tabular-nums text-down">115.40</div>
+<div class="text-[10px] text-down font-bold">-0.5%</div>
+</div>
+</div>
+<div class="p-3 flex justify-between items-center hover:bg-surface-container-high transition-colors">
+<div>
+<div class="font-bold text-on-surface text-body-sm">VCB</div>
+<div class="text-[10px] text-outline uppercase">Ngân hàng</div>
+</div>
+<div class="text-right">
+<div class="font-bold tabular-nums text-on-surface">91.00</div>
+<div class="text-[10px] text-on-surface-variant font-bold">0.0%</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Row: Mistakes & Equity Curve -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+<!-- Left Card: Mistakes -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-4 flex flex-col">
+<h4 class="font-title-sm text-title-sm flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-error">report_problem</span>
+                    Top lỗi đang lặp lại
+                </h4>
+<div class="space-y-3">
+<div class="flex items-center gap-4 bg-surface-container-lowest p-3 rounded-lg border border-outline-variant/50">
+<div class="h-10 w-10 flex items-center justify-center bg-down/10 text-down rounded-lg shrink-0">
+<span class="material-symbols-outlined">timer</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center">
+<span class="font-bold text-on-surface text-body-sm">Bán non lệnh</span>
+<span class="text-error font-mono-data text-mono-data tabular-nums">6/10 lệnh</span>
+</div>
+<div class="w-full bg-outline-variant h-1 rounded-full mt-2 overflow-hidden">
+<div class="bg-down h-full" style="width: 60%"></div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-4 bg-surface-container-lowest p-3 rounded-lg border border-outline-variant/50">
+<div class="h-10 w-10 flex items-center justify-center bg-tertiary/10 text-tertiary rounded-lg shrink-0">
+<span class="material-symbols-outlined">history</span>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-center">
+<span class="font-bold text-on-surface text-body-sm">Vào lệnh trễ (FOMO)</span>
+<span class="text-tertiary font-mono-data text-mono-data tabular-nums">3/10 lệnh</span>
+</div>
+<div class="w-full bg-outline-variant h-1 rounded-full mt-2 overflow-hidden">
+<div class="bg-tertiary h-full" style="width: 30%"></div>
+</div>
+</div>
+</div>
+<div class="p-2 text-center">
+<p class="text-label-xs text-outline-variant italic">"Kỷ luật là cầu nối giữa mục tiêu và thành tựu."</p>
+</div>
+</div>
+</div>
+<!-- Right Card (Large): Equity Curve Chart -->
+<div class="bg-surface-container border border-outline-variant rounded-xl p-4 flex flex-col">
+<div class="flex justify-between items-center mb-4">
+<h4 class="font-title-sm text-title-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">show_chart</span>
+                        Đường vốn của tôi vs VN-Index
+                    </h4>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 bg-primary rounded-sm"></div>
+<span class="text-[10px] text-outline-variant font-bold">Tài khoản</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 bg-outline-variant rounded-sm"></div>
+<span class="text-[10px] text-outline-variant font-bold">VN-Index</span>
+</div>
+</div>
+</div>
+<div class="flex-1 min-h-[200px] relative overflow-hidden flex items-end">
+<!-- Placeholder for Chart (Abstract representation) -->
+<div class="absolute inset-0 flex items-center justify-center opacity-20">
+<span class="material-symbols-outlined text-9xl">monitoring</span>
+</div>
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 400 150">
+<!-- Benchmark Line -->
+<path d="M0,120 L50,115 L100,118 L150,100 L200,105 L250,90 L300,95 L350,85 L400,88" fill="none" stroke="#424654" stroke-dasharray="4" stroke-width="1.5"></path>
+<!-- Equity Curve -->
+<path d="M0,120 L50,110 L100,100 L150,80 L200,85 L250,60 L300,55 L350,40 L400,30" fill="none" stroke="#2E6FF2" stroke-width="2.5"></path>
+<!-- Gradient Fill for Equity -->
+<lineargradient id="chartGradient" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#2E6FF2" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#2E6FF2" stop-opacity="0"></stop>
+</lineargradient>
+<path d="M0,120 L50,110 L100,100 L150,80 L200,85 L250,60 L300,55 L350,40 L400,30 L400,150 L0,150 Z" fill="url(#chartGradient)"></path>
+</svg>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer Shell -->
+<footer class="fixed bottom-0 right-0 w-full md:w-[calc(100%-240px)] py-2 px-4 flex justify-between items-center z-50 bg-surface-container-lowest border-t border-outline-variant">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-up animate-pulse"></span>
+<span class="text-label-xs font-label-xs text-on-surface-variant uppercase tabular-nums">Market Connected</span>
+</div>
+<div class="h-4 w-[1px] bg-outline-variant"></div>
+<div class="flex items-center gap-3">
+<span class="text-label-xs font-label-xs text-outline uppercase tabular-nums">VNI: <span class="text-up">1,245.62 (+0.82%)</span></span>
+<span class="text-label-xs font-label-xs text-outline uppercase tabular-nums">HNX: <span class="text-down">234.12 (-0.15%)</span></span>
+</div>
+</div>
+<p class="font-label-xs text-label-xs text-on-surface-variant italic">Công cụ phân tích, không phải lời khuyên đầu tư.</p>
+</footer>
+<script>
+        // Simple Sparkline Drawing Logic
+        function drawSparklines() {
+            const upCanvases = document.querySelectorAll('.sparkline-up');
+            const downCanvases = document.querySelectorAll('.sparkline-down');
+            
+            upCanvases.forEach(canvas => {
+                const ctx = canvas.getContext('2d');
+                ctx.strokeStyle = '#10b981';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(0, 20);
+                ctx.lineTo(10, 15);
+                ctx.lineTo(20, 18);
+                ctx.lineTo(30, 8);
+                ctx.lineTo(40, 12);
+                ctx.lineTo(50, 5);
+                ctx.lineTo(60, 2);
+                ctx.stroke();
+            });
+
+            downCanvases.forEach(canvas => {
+                const ctx = canvas.getContext('2d');
+                ctx.strokeStyle = '#ef4444';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(0, 5);
+                ctx.lineTo(10, 8);
+                ctx.lineTo(20, 5);
+                ctx.lineTo(30, 15);
+                ctx.lineTo(40, 12);
+                ctx.lineTo(50, 20);
+                ctx.lineTo(60, 22);
+                ctx.stroke();
+            });
+        }
+
+        window.onload = drawSparklines;
+    </script>
+</body></html>

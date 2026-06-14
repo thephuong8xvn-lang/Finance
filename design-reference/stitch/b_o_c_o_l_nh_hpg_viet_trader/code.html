@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Trading Terminal - Chi tiết lệnh HPG</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-dim": "#11131b",
+                    "surface-container-high": "#272a32",
+                    "on-primary-fixed-variant": "#0040a1",
+                    "on-primary-fixed": "#001848",
+                    "on-tertiary-container": "#0e0200",
+                    "primary": "#b2c5ff",
+                    "inverse-surface": "#e1e2ed",
+                    "on-background": "#e1e2ed",
+                    "tertiary-fixed-dim": "#ffb692",
+                    "primary-fixed": "#dae2ff",
+                    "secondary": "#c2c7d0",
+                    "on-secondary-fixed-variant": "#42474f",
+                    "surface-container": "#1d1f27",
+                    "error-container": "#93000a",
+                    "surface-tint": "#b2c5ff",
+                    "secondary-fixed-dim": "#c2c7d0",
+                    "on-surface": "#e1e2ed",
+                    "tertiary-container": "#c65400",
+                    "on-tertiary-fixed-variant": "#793100",
+                    "surface-variant": "#32343d",
+                    "outline": "#8c90a0",
+                    "on-surface-variant": "#c2c6d7",
+                    "outline-variant": "#424654",
+                    "secondary-fixed": "#dee2ec",
+                    "on-tertiary": "#552000",
+                    "on-primary-container": "#000417",
+                    "surface": "#11131b",
+                    "secondary-container": "#42474f",
+                    "inverse-on-surface": "#2e3038",
+                    "on-secondary": "#2c3138",
+                    "inverse-primary": "#0055d3",
+                    "primary-fixed-dim": "#b2c5ff",
+                    "on-secondary-container": "#b1b5bf",
+                    "surface-bright": "#373941",
+                    "tertiary-fixed": "#ffdbcb",
+                    "surface-container-highest": "#32343d",
+                    "surface-container-low": "#191b23",
+                    "primary-container": "#2e6ff2",
+                    "on-error": "#690005",
+                    "on-secondary-fixed": "#171c23",
+                    "surface-container-lowest": "#0c0e15",
+                    "on-error-container": "#ffdad6",
+                    "on-tertiary-fixed": "#341100",
+                    "on-primary": "#002b73",
+                    "error": "#ffb4ab",
+                    "tertiary": "#ffb692",
+                    "background": "#11131b"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "topbar_height": "56px",
+                    "container_padding": "24px",
+                    "sidebar_width": "240px",
+                    "component_gap": "12px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "title-sm": ["Be Vietnam Pro"],
+                    "body-sm": ["Be Vietnam Pro"],
+                    "display-lg": ["Be Vietnam Pro"],
+                    "body-md": ["Be Vietnam Pro"],
+                    "mono-data": ["Be Vietnam Pro"],
+                    "headline-md": ["Be Vietnam Pro"],
+                    "label-xs": ["Be Vietnam Pro"]
+            },
+            "fontSize": {
+                    "title-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "mono-data": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-xs": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #0C0F14;
+            color: #E1E2ED;
+            font-family: 'Be Vietnam Pro', sans-serif;
+        }
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+        .pane-border { border: 1px solid #232B36; }
+        .workspace-card { background-color: #151A21; border: 1px solid #232B36; border-radius: 0.5rem; }
+        
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0C0F14; }
+        ::-webkit-scrollbar-thumb { background: #232B36; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #32343D; }
+
+        .custom-gradient-bg {
+            background: radial-gradient(circle at top right, rgba(46, 111, 242, 0.08), transparent);
+        }
+    </style>
+</head>
+<body class="antialiased overflow-hidden">
+<!-- TopNavBar -->
+<header class="fixed top-0 left-0 w-full h-14 bg-surface-dim border-b border-outline-variant flex justify-between items-center px-4 z-50">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">Trading Terminal</span>
+<div class="hidden md:flex items-center bg-surface-container rounded px-3 py-1 ml-4 border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-md w-64 placeholder-on-surface-variant" placeholder="Tìm mã chứng khoán..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 hover:bg-surface-container-highest rounded-full transition-colors">
+<span class="material-symbols-outlined text-primary" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 hover:bg-surface-container-highest rounded-full transition-colors">
+<span class="material-symbols-outlined text-primary" data-icon="dark_mode">dark_mode</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant ml-2 cursor-pointer">
+<img alt="User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDzGISKdYH9zHzyBsRTCSxI4uKG_Ersz0s_YejyZpEAmq0EwOb3ln_RDbgGvUzjRvY2Spg-v-uMr9HIDuNBt_7k-1KUdoC3fa4rUDu9swRayzhVSVSgG3shWVbpIWcRPiQrxTyDW8SVEDbSukzRC1ZCMkQse47Zc8d6TVIvNBFshDpa9RWn5iRawlE7aY9YBDcFAlq0c5PfqaPWYmuXoUar18kfiDH71_W8Ur-7bjR5hCUashuan0CPVoPLJ_fB-MJLXUJpNKYNk8k"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-60 pt-14 bg-surface-container-low border-r border-outline-variant flex flex-col z-40">
+<div class="p-4 mb-2">
+<div class="font-title-sm text-title-sm text-primary">Terminal v1.0</div>
+<div class="font-label-xs text-label-xs text-on-surface-variant opacity-70">Market Live</div>
+</div>
+<nav class="flex-1 px-2 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-xs text-label-xs">Trang chủ</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="font-label-xs text-label-xs">Bảng giá</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded bg-secondary-container text-on-secondary-container border-l-4 border-primary" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span>
+<span class="font-label-xs text-label-xs">Tín hiệu</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span class="font-label-xs text-label-xs">Chiến lược</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span class="font-label-xs text-label-xs">Backtest</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+<span class="font-label-xs text-label-xs">Cảnh báo</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="list_alt">list_alt</span>
+<span class="font-label-xs text-label-xs">Sổ lệnh</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded text-on-surface-variant hover:bg-surface-container-high transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="star">star</span>
+<span class="font-label-xs text-label-xs">Watchlist</span>
+</a>
+</nav>
+</aside>
+<!-- Main Workspace -->
+<main class="ml-60 pt-14 pb-10 min-h-screen custom-gradient-bg">
+<div class="max-w-[1200px] mx-auto p-gutter space-y-6">
+<!-- Page Header -->
+<div class="flex justify-between items-end">
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-on-surface">HPG · Mua 02/06 → Bán 09/06 · 7 phiên</h1>
+<p class="text-on-surface-variant font-body-sm opacity-70">Báo cáo chi tiết hiệu suất giao dịch cá nhân</p>
+</div>
+<button class="bg-surface-container-high border border-outline-variant px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-surface-variant transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-sm" data-icon="picture_as_pdf">picture_as_pdf</span>
+<span class="font-label-xs">Xuất PDF</span>
+</button>
+</div>
+<!-- Khối 1: Kết quả -->
+<div class="workspace-card p-6 relative overflow-hidden group">
+<div class="absolute top-0 right-0 w-32 h-32 opacity-5 pointer-events-none group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[120px]" data-icon="trending_up">trending_up</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<div class="text-on-surface-variant font-label-xs uppercase tracking-wider mb-1">Tổng lợi nhuận ròng</div>
+<div class="flex items-baseline gap-3">
+<span class="font-display-lg text-[40px] text-[#22C55E] tabular-nums font-bold leading-none">+ 2.280.000 ₫</span>
+<span class="bg-[#22C55E]/10 text-[#22C55E] px-2 py-1 rounded font-bold text-title-sm">+15,2%</span>
+</div>
+<div class="mt-2 text-on-surface-variant font-body-sm tabular-nums italic">
+                            (đã trừ phí 34.200₫ + thuế bán 13.200₫)
+                        </div>
+</div>
+<div class="flex items-center gap-4 border-l border-outline-variant pl-6">
+<div class="text-right">
+<div class="text-on-surface-variant font-label-xs mb-1">So với Benchmark</div>
+<div class="flex items-center gap-2 text-primary font-bold text-headline-md">
+<span class="material-symbols-outlined" data-icon="compare_arrows">compare_arrows</span>
+<span class="tabular-nums">vs VN-Index: +11,4%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Khối 2: Thực tế vs Kế hoạch -->
+<div class="workspace-card overflow-hidden">
+<div class="px-6 py-4 border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
+<h3 class="font-title-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="analytics">analytics</span>
+                        Thực tế vs Kế hoạch
+                    </h3>
+<span class="text-on-surface-variant font-label-xs italic opacity-60">Cập nhật: 09/06/2024</span>
+</div>
+<div class="p-0 overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="bg-surface-container-lowest text-on-surface-variant font-label-xs uppercase">
+<th class="px-6 py-3 border-r border-outline-variant w-1/4">Chỉ số</th>
+<th class="px-6 py-3 border-r border-outline-variant w-1/4">Kế hoạch</th>
+<th class="px-6 py-3 border-r border-outline-variant w-1/4 text-primary">Thực tế</th>
+<th class="px-6 py-3">Nhận xét</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant font-body-md tabular-nums">
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-6 py-4 font-bold border-r border-outline-variant">Cắt lỗ</td>
+<td class="px-6 py-4">-5.0% (25.100)</td>
+<td class="px-6 py-4 text-error font-medium border-r border-outline-variant">N/A</td>
+<td class="px-6 py-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[#22C55E]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>An toàn tuyệt đối</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-6 py-4 font-bold border-r border-outline-variant">Mục tiêu</td>
+<td class="px-6 py-4">+12.0% (29.800)</td>
+<td class="px-6 py-4 text-[#22C55E] font-medium border-r border-outline-variant">+15.2% (30.450)</td>
+<td class="px-6 py-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[#22C55E]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Vượt kỳ vọng</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-6 py-4 font-bold border-r border-outline-variant">Đỉnh đạt</td>
+<td class="px-6 py-4">30.500</td>
+<td class="px-6 py-4 border-r border-outline-variant">31.200</td>
+<td class="px-6 py-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[#22C55E]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Chốt gần đỉnh</span>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-high transition-colors">
+<td class="px-6 py-4 font-bold border-r border-outline-variant">Thời điểm vào</td>
+<td class="px-6 py-4">Pullback MA20</td>
+<td class="px-6 py-4 border-r border-outline-variant">Breakout nền giá</td>
+<td class="px-6 py-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-[#22C55E]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Vào đúng nhịp</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Khối 3 & 4: Phân tích hành vi & Chỉ số kỷ luật -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Phân tích hành vi (Cột 1-8) -->
+<div class="lg:col-span-8 workspace-card p-6">
+<h3 class="font-title-sm text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="psychology">psychology</span>
+                        Phân tích hành vi
+                    </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div>
+<div class="text-[#22C55E] font-label-xs uppercase mb-4 flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-[#22C55E]"></span>
+                                Điểm tốt (cần duy trì)
+                            </div>
+<div class="flex flex-wrap gap-2">
+<div class="bg-[#22C55E]/10 border border-[#22C55E]/30 rounded-full px-3 py-1.5 flex items-center gap-2 group hover:bg-[#22C55E]/20 transition-colors">
+<span class="material-symbols-outlined text-[#22C55E] text-sm" data-icon="verified">verified</span>
+<span class="font-body-sm text-on-surface">Tuân thủ kế hoạch</span>
+</div>
+<div class="bg-[#22C55E]/10 border border-[#22C55E]/30 rounded-full px-3 py-1.5 flex items-center gap-2 group hover:bg-[#22C55E]/20 transition-colors">
+<span class="material-symbols-outlined text-[#22C55E] text-sm" data-icon="trending_up">trending_up</span>
+<span class="font-body-sm text-on-surface">Để lãi chạy</span>
+</div>
+<div class="bg-[#22C55E]/10 border border-[#22C55E]/30 rounded-full px-3 py-1.5 flex items-center gap-2 group hover:bg-[#22C55E]/20 transition-colors">
+<span class="material-symbols-outlined text-[#22C55E] text-sm" data-icon="schedule">schedule</span>
+<span class="font-body-sm text-on-surface">Vào đúng thời điểm</span>
+</div>
+<div class="bg-[#22C55E]/10 border border-[#22C55E]/30 rounded-full px-3 py-1.5 flex items-center gap-2 group hover:bg-[#22C55E]/20 transition-colors">
+<span class="material-symbols-outlined text-[#22C55E] text-sm" data-icon="star">star</span>
+<span class="font-body-sm text-on-surface">Vượt VN-Index</span>
+</div>
+</div>
+</div>
+<div>
+<div class="text-tertiary-container font-label-xs uppercase mb-4 flex items-center gap-2">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-container"></span>
+                                Điểm sai (cần khắc phục)
+                            </div>
+<div class="flex flex-wrap gap-2">
+<div class="bg-tertiary-container/10 border border-tertiary-container/30 rounded-full px-3 py-1.5 flex items-center gap-2 group hover:bg-tertiary-container/20 transition-colors">
+<span class="material-symbols-outlined text-tertiary-container text-sm" data-icon="warning">warning</span>
+<span class="font-body-sm text-on-surface">Không có lỗi đáng kể</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Chỉ số kỷ luật (Cột 9-12) -->
+<div class="lg:col-span-4 workspace-card p-6 flex flex-col justify-center items-center text-center">
+<h3 class="font-title-sm text-on-surface mb-6 self-start flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="gavel">gavel</span>
+                        Chỉ số kỷ luật
+                    </h3>
+<div class="relative w-48 h-48 mb-4">
+<!-- Simple Circular Progress SVG -->
+<svg class="w-full h-full transform -rotate-90">
+<circle cx="96" cy="96" fill="transparent" r="80" stroke="#1C232C" stroke-width="12"></circle>
+<circle cx="96" cy="96" fill="transparent" r="80" stroke="#2E6FF2" stroke-dasharray="502.65" stroke-dashoffset="60" stroke-linecap="round" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-display-lg text-primary text-[40px] leading-none">88</span>
+<span class="text-on-surface-variant font-label-xs">/ 100</span>
+</div>
+</div>
+<div class="font-title-sm text-primary mb-1">Excellent Discipline</div>
+<p class="font-body-sm text-on-surface-variant opacity-70">Bạn đang duy trì một quy trình giao dịch rất chuyên nghiệp.</p>
+</div>
+</div>
+<!-- Khối 5: Ghi chú & Bài học -->
+<div class="workspace-card p-6 border-l-4 border-primary">
+<h3 class="font-title-sm text-on-surface mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="edit_note">edit_note</span>
+                    Ghi chú &amp; Bài học
+                </h3>
+<div class="text-on-surface-variant font-body-md space-y-4 leading-relaxed">
+<p>
+                        Lệnh giao dịch thành công dựa trên sự kiên nhẫn chờ đợi tín hiệu Golden Cross trên khung Daily. Mặc dù thị trường chung có những nhịp rung lắc, HPG vẫn giữ được cấu trúc nền giá vững chắc. Việc không bán sớm khi đạt mục tiêu 1 giúp tối ưu hóa lợi nhuận thêm 3.2% khi dòng tiền lớn tham gia vào phiên 07/06. 
+                    </p>
+<div class="pt-4 border-t border-outline-variant flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-4">
+<span class="bg-surface-container px-3 py-1 rounded text-primary font-mono-data text-body-sm">
+                                Tín hiệu nguồn: Cắt vàng MA50/200
+                            </span>
+<span class="flex items-center gap-1.5 text-[#22C55E] font-label-xs uppercase font-bold">
+<span class="material-symbols-outlined text-sm" data-icon="task_alt">task_alt</span>
+                                Độ chính xác: Chính xác
+                            </span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="sell">sell</span>
+<div class="flex gap-1">
+<span class="bg-outline-variant/30 text-on-surface-variant px-2 py-0.5 rounded font-label-xs">Bluechip</span>
+<span class="bg-outline-variant/30 text-on-surface-variant px-2 py-0.5 rounded font-label-xs">Hòa Phát</span>
+<span class="bg-outline-variant/30 text-on-surface-variant px-2 py-0.5 rounded font-label-xs">GoldenCross</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="fixed bottom-0 right-0 w-[calc(100%-240px)] py-2 px-4 flex justify-between items-center z-10 bg-surface-container-lowest border-t border-outline-variant">
+<div class="flex items-center gap-4">
+<span class="text-on-surface-variant font-label-xs">Market Status: <span class="text-[#22C55E]">Open</span></span>
+<span class="text-on-surface-variant font-label-xs tabular-nums">VNINDEX: 1,284.12 (+0.42%)</span>
+</div>
+<div class="text-on-surface-variant font-label-xs opacity-60">
+            Công cụ phân tích, không phải lời khuyên đầu tư. © 2024 Trading Terminal.
+        </div>
+</footer>
+<script>
+        // Micro-interaction for hover states
+        document.querySelectorAll('.workspace-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.borderColor = '#2E6FF2';
+                card.style.transition = 'border-color 0.3s ease';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.borderColor = '#232B36';
+            });
+        });
+    </script>
+</body></html>

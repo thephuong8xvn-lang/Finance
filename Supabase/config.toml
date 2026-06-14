@@ -1,0 +1,22 @@
+# Supabase local config — Nền tảng tín hiệu chứng khoán VN (Phase 1)
+# Chạy: `supabase start` rồi `supabase db reset` để áp migrations + seed.
+
+project_id = "finance-vn-signals"
+
+[db]
+major_version = 15
+
+[auth]
+enabled = true
+# Bắt buộc xác nhận email tắt cho dev cho tiện test Step 1.1
+enable_confirmations = false
+
+[auth.email]
+enable_signup = true
+
+# Google OAuth (Step 1.1). Điền GOOGLE_CLIENT_ID / GOOGLE_SECRET vào .env
+# rồi bỏ comment khối dưới khi cấu hình thật.
+# [auth.external.google]
+# enabled = true
+# client_id = "env(GOOGLE_CLIENT_ID)"
+# secret = "env(GOOGLE_SECRET)"

@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Trading Terminal - Tín hiệu</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #0C0F14;
+            color: #e1e2ed;
+            margin: 0;
+            overflow: hidden; /* Terminal feel: internal scrolling only */
+        }
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #11131b;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #232B36;
+            border-radius: 2px;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline": "#8c90a0",
+                    "primary-fixed-dim": "#b2c5ff",
+                    "inverse-primary": "#0055d3",
+                    "surface-container-high": "#272a32",
+                    "background": "#11131b",
+                    "on-tertiary-fixed": "#341100",
+                    "on-tertiary-container": "#0e0200",
+                    "tertiary-fixed-dim": "#ffb692",
+                    "secondary-fixed": "#dee2ec",
+                    "on-primary-fixed": "#001848",
+                    "secondary-container": "#42474f",
+                    "surface-container-lowest": "#0c0e15",
+                    "surface-container": "#1d1f27",
+                    "tertiary-fixed": "#ffdbcb",
+                    "surface-variant": "#32343d",
+                    "tertiary": "#ffb692",
+                    "on-primary-container": "#000417",
+                    "on-secondary-container": "#b1b5bf",
+                    "surface-dim": "#11131b",
+                    "on-surface-variant": "#c2c6d7",
+                    "on-surface": "#e1e2ed",
+                    "inverse-on-surface": "#2e3038",
+                    "surface-bright": "#373941",
+                    "on-error": "#690005",
+                    "on-tertiary": "#552000",
+                    "outline-variant": "#424654",
+                    "error": "#ffb4ab",
+                    "surface-container-highest": "#32343d",
+                    "primary-container": "#2e6ff2",
+                    "on-error-container": "#ffdad6",
+                    "on-tertiary-fixed-variant": "#793100",
+                    "secondary-fixed-dim": "#c2c7d0",
+                    "surface-tint": "#b2c5ff",
+                    "error-container": "#93000a",
+                    "surface": "#11131b",
+                    "on-primary-fixed-variant": "#0040a1",
+                    "on-secondary": "#2c3138",
+                    "primary-fixed": "#dae2ff",
+                    "inverse-surface": "#e1e2ed",
+                    "on-secondary-fixed-variant": "#42474f",
+                    "on-background": "#e1e2ed",
+                    "surface-container-low": "#191b23",
+                    "secondary": "#c2c7d0",
+                    "on-primary": "#002b73",
+                    "on-secondary-fixed": "#171c23",
+                    "tertiary-container": "#c65400",
+                    "primary": "#b2c5ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "topbar_height": "56px",
+                    "component_gap": "12px",
+                    "gutter": "16px",
+                    "container_padding": "24px",
+                    "sidebar_width": "240px"
+            },
+            "fontFamily": {
+                    "body-md": ["Be Vietnam Pro"],
+                    "title-sm": ["Be Vietnam Pro"],
+                    "mono-data": ["Be Vietnam Pro"],
+                    "label-xs": ["Be Vietnam Pro"],
+                    "display-lg": ["Be Vietnam Pro"],
+                    "body-sm": ["Be Vietnam Pro"],
+                    "headline-md": ["Be Vietnam Pro"]
+            },
+            "fontSize": {
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "title-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "mono-data": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "label-xs": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-surface-dim selection:bg-primary/30">
+<!-- TopNavBar -->
+<header class="bg-surface-dim text-on-surface fixed top-0 left-0 w-full h-14 flex justify-between items-center px-4 border-b border-outline-variant z-50">
+<div class="flex items-center gap-8">
+<div class="font-headline-md text-headline-md font-bold text-on-surface tracking-tight">Trading Terminal</div>
+<div class="relative hidden md:flex items-center">
+<span class="material-symbols-outlined absolute left-3 text-on-surface-variant text-[20px]">search</span>
+<input class="bg-surface-container-low border border-outline-variant rounded-lg pl-10 pr-4 py-1.5 w-64 text-body-md focus:outline-none focus:border-primary-container focus:ring-1 focus:ring-primary-container transition-all" placeholder="Tìm mã chứng khoán..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-highest transition-colors rounded-full relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border border-surface-dim"></span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-highest transition-colors rounded-full">
+<span class="material-symbols-outlined">dark_mode</span>
+</button>
+<div class="flex items-center gap-2 ml-2 pl-4 border-l border-outline-variant">
+<div class="w-8 h-8 rounded-full bg-primary-container overflow-hidden">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="A clean, professional 3D stylized avatar of a young financial analyst with glasses, wearing a sleek navy blue polo shirt. The background is a soft, blurred gradient of dark obsidian and electric blue, maintaining a high-tech terminal aesthetic. The lighting is focused and modern." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpSq0zrymDK6t6MI_TRUYQb48Uxzyy8RXmeC3HiE0tKJSn9q1Vp_bfUJkiGpgECLP04d8EaY8nUz1sz7Q1IBY7YY-kaK7dixefraZH_IdIwMrT2hdDnJLLOluRKpWvhM56xc7q6F8tjO_12RTYQYBPe_819pwdnfEDkMJvhr374qNVdR_kTgJF7n7o7JyW9RLguO_aJO6MEd42Pcq9gYKcCJwBqHBA1HsBUroPLy_Y_u7fnfPix3ZS4Q0OEpDn4EYF6MN9GKEdaMQ"/>
+</div>
+<span class="text-label-xs font-label-xs hidden lg:block">N. VAN A</span>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-60 pt-14 bg-surface-container-low border-r border-outline-variant flex flex-col z-40">
+<div class="p-4 mb-2">
+<div class="font-title-sm text-title-sm text-primary">Terminal v1.0</div>
+<div class="text-[10px] text-primary flex items-center gap-1 uppercase tracking-widest font-bold">
+<span class="w-1.5 h-1.5 bg-primary rounded-full animate-pulse"></span>
+                Market Live
+            </div>
+</div>
+<nav class="flex-1 overflow-y-auto custom-scrollbar px-2 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">home</span>
+<span class="font-label-xs text-label-xs uppercase tracking-wide">Trang chủ</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">grid_view</span>
+<span class="font-label-xs text-label-xs uppercase tracking-wide">Bảng giá</span>
+</a>
+<!-- ACTIVE: Tín hiệu -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-container text-on-secondary-container border-l-4 border-primary transition-all" href="#">
+<span class="material-symbols-outlined">insights</span>
+<span class="font-label-xs text-label-xs uppercase tracking-wide font-bold">Tín hiệu</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">psychology</span>
+<span class="font-label-xs text-label-xs uppercase tracking-wide">Chiến lược</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">history</span>
+<span class="font-label-xs text-label-xs uppercase tracking-wide">Backtest</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">notifications_active</span>
+<span class="font-label-xs text-label-xs uppercase tracking-wide">Cảnh báo</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">list_alt</span>
+<span class="font-label-xs text-label-xs uppercase tracking-wide">Sổ lệnh</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all group" href="#">
+<span class="material-symbols-outlined group-hover:text-primary">star</span>
+<span class="font-label-xs text-label-xs uppercase tracking-wide">Watchlist</span>
+</a>
+</nav>
+<div class="p-4 border-t border-outline-variant">
+<div class="bg-surface-container rounded-lg p-3 border border-outline-variant/30">
+<div class="text-[10px] text-on-surface-variant uppercase mb-1">VN-INDEX</div>
+<div class="flex justify-between items-end">
+<span class="font-mono-data text-title-sm tabular-nums">1,254.32</span>
+<span class="text-[11px] text-error font-bold flex items-center tabular-nums">
+<span class="material-symbols-outlined text-[14px]">arrow_drop_down</span>
+                        4.21 (0.34%)
+                    </span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Workspace -->
+<main class="ml-60 pt-14 h-screen flex flex-col relative">
+<!-- Content Header & Filters -->
+<div class="p-6 pb-2 border-b border-outline-variant bg-surface-dim">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+<h1 class="font-headline-md text-headline-md font-bold">Tín hiệu giao dịch</h1>
+<div class="flex items-center gap-3">
+<div class="flex bg-surface-container-low border border-outline-variant rounded-lg p-0.5">
+<button class="px-4 py-1.5 rounded-md bg-primary-container text-on-primary-container text-body-sm font-bold transition-all">Tất cả</button>
+<button class="px-4 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface text-body-sm transition-all">Mua</button>
+<button class="px-4 py-1.5 rounded-md text-on-surface-variant hover:text-on-surface text-body-sm transition-all">Bán</button>
+</div>
+<div class="relative group">
+<button class="flex items-center gap-2 bg-surface-container-low border border-outline-variant px-4 py-1.5 rounded-lg text-body-sm hover:bg-surface-container-high transition-all">
+<span>Chiến lược</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Warning Banner -->
+<div class="bg-primary/5 border border-primary/20 rounded-lg py-2 px-4 flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">info</span>
+<p class="text-[11px] text-on-surface-variant/80 italic">Tín hiệu là gợi ý phân tích, không phải khuyến nghị mua/bán. Nhà đầu tư chịu trách nhiệm cho mọi quyết định của mình.</p>
+</div>
+</div>
+<!-- Signals List Container -->
+<div class="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-3 bg-[#0C0F14]">
+<!-- Signal Card 1 -->
+<div class="bg-[#151A21] border border-[#232B36] rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-primary/40 transition-colors group">
+<div class="flex-1 space-y-3">
+<div class="flex items-center gap-4">
+<span class="px-3 py-1 bg-green-500/10 text-green-400 text-label-xs font-bold rounded-full border border-green-500/20">MUA</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md tracking-tight">SSI</span>
+<span class="text-body-sm text-on-surface-variant">Chứng khoán SSI</span>
+</div>
+<div class="h-4 w-px bg-outline-variant/30"></div>
+<span class="font-mono-data text-title-sm tabular-nums text-on-surface">36,450 <span class="text-[12px] font-normal text-on-surface-variant">VND</span></span>
+</div>
+<div class="flex flex-wrap items-center gap-x-6 gap-y-1">
+<span class="text-body-sm text-primary font-bold">Phá vỡ nền giá</span>
+<div class="text-body-sm text-on-surface-variant/80">
+                            Cắt lỗ: <span class="text-on-surface font-mono-data tabular-nums">34,100</span> · 
+                            Mục tiêu: <span class="text-green-400 font-mono-data tabular-nums">41,500</span> · 
+                            Độ tin cậy: <span class="text-primary font-bold">Cao</span>
+</div>
+</div>
+<p class="text-body-sm text-on-surface-variant leading-relaxed">Vượt đỉnh 3 tháng với khối lượng bùng nổ +145% so với TB 20 phiên. RSI 62 đang hướng lên tích cực.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-6 py-2 border border-[#232B36] rounded-lg text-body-sm font-semibold hover:bg-surface-container-high transition-colors">Chi tiết</button>
+<button class="px-6 py-2 bg-primary-container text-on-primary-container rounded-lg text-body-sm font-bold shadow-lg shadow-primary-container/10 active:scale-95 transition-all">Ghi vào sổ lệnh</button>
+</div>
+</div>
+<!-- Signal Card 2 -->
+<div class="bg-[#151A21] border border-[#232B36] rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-primary/40 transition-colors group">
+<div class="flex-1 space-y-3">
+<div class="flex items-center gap-4">
+<span class="px-3 py-1 bg-red-500/10 text-red-400 text-label-xs font-bold rounded-full border border-red-500/20">BÁN</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md tracking-tight">HPG</span>
+<span class="text-body-sm text-on-surface-variant">Thép Hòa Phát</span>
+</div>
+<div class="h-4 w-px bg-outline-variant/30"></div>
+<span class="font-mono-data text-title-sm tabular-nums text-on-surface">28,200 <span class="text-[12px] font-normal text-on-surface-variant">VND</span></span>
+</div>
+<div class="flex flex-wrap items-center gap-x-6 gap-y-1">
+<span class="text-body-sm text-primary font-bold">Gãy đường MA50</span>
+<div class="text-body-sm text-on-surface-variant/80">
+                            Cắt lỗ: <span class="text-on-surface font-mono-data tabular-nums">29,500</span> · 
+                            Mục tiêu: <span class="text-error font-mono-data tabular-nums">25,800</span> · 
+                            Độ tin cậy: <span class="text-secondary font-bold">Trung bình</span>
+</div>
+</div>
+<p class="text-body-sm text-on-surface-variant leading-relaxed">Giá đóng cửa dưới MA50 với thanh khoản gia tăng. Áp lực chốt lời lớn từ khối ngoại trong 5 phiên gần nhất.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-6 py-2 border border-[#232B36] rounded-lg text-body-sm font-semibold hover:bg-surface-container-high transition-colors">Chi tiết</button>
+<button class="px-6 py-2 bg-primary-container text-on-primary-container rounded-lg text-body-sm font-bold shadow-lg shadow-primary-container/10 active:scale-95 transition-all">Ghi vào sổ lệnh</button>
+</div>
+</div>
+<!-- Signal Card 3 -->
+<div class="bg-[#151A21] border border-[#232B36] rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-primary/40 transition-colors group">
+<div class="flex-1 space-y-3">
+<div class="flex items-center gap-4">
+<span class="px-3 py-1 bg-green-500/10 text-green-400 text-label-xs font-bold rounded-full border border-green-500/20">MUA</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md tracking-tight">VND</span>
+<span class="text-body-sm text-on-surface-variant">VNDirect Securities</span>
+</div>
+<div class="h-4 w-px bg-outline-variant/30"></div>
+<span class="font-mono-data text-title-sm tabular-nums text-on-surface">22,150 <span class="text-[12px] font-normal text-on-surface-variant">VND</span></span>
+</div>
+<div class="flex flex-wrap items-center gap-x-6 gap-y-1">
+<span class="text-body-sm text-primary font-bold">Cắt vàng MA50/200</span>
+<div class="text-body-sm text-on-surface-variant/80">
+                            Cắt lỗ: <span class="text-on-surface font-mono-data tabular-nums">20,800</span> · 
+                            Mục tiêu: <span class="text-green-400 font-mono-data tabular-nums">26,500</span> · 
+                            Độ tin cậy: <span class="text-primary font-bold">Cao</span>
+</div>
+</div>
+<p class="text-body-sm text-on-surface-variant leading-relaxed">Golden Cross xác nhận xu hướng tăng dài hạn. MACD Histogram duy trì phân kỳ dương mạnh mẽ.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-6 py-2 border border-[#232B36] rounded-lg text-body-sm font-semibold hover:bg-surface-container-high transition-colors">Chi tiết</button>
+<button class="px-6 py-2 bg-primary-container text-on-primary-container rounded-lg text-body-sm font-bold shadow-lg shadow-primary-container/10 active:scale-95 transition-all">Ghi vào sổ lệnh</button>
+</div>
+</div>
+<!-- Signal Card 4 -->
+<div class="bg-[#151A21] border border-[#232B36] rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-primary/40 transition-colors group">
+<div class="flex-1 space-y-3">
+<div class="flex items-center gap-4">
+<span class="px-3 py-1 bg-green-500/10 text-green-400 text-label-xs font-bold rounded-full border border-green-500/20">MUA</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md tracking-tight">FPT</span>
+<span class="text-body-sm text-on-surface-variant">Tập đoàn FPT</span>
+</div>
+<div class="h-4 w-px bg-outline-variant/30"></div>
+<span class="font-mono-data text-title-sm tabular-nums text-on-surface">115,800 <span class="text-[12px] font-normal text-on-surface-variant">VND</span></span>
+</div>
+<div class="flex flex-wrap items-center gap-x-6 gap-y-1">
+<span class="text-body-sm text-primary font-bold">Pocket Pivot</span>
+<div class="text-body-sm text-on-surface-variant/80">
+                            Cắt lỗ: <span class="text-on-surface font-mono-data tabular-nums">112,000</span> · 
+                            Mục tiêu: <span class="text-green-400 font-mono-data tabular-nums">135,000</span> · 
+                            Độ tin cậy: <span class="text-primary font-bold">Cao</span>
+</div>
+</div>
+<p class="text-body-sm text-on-surface-variant leading-relaxed">Điểm mua sớm trong nền giá phẳng. Giá bật tăng từ MA10 với vol lớn hơn bất kỳ phiên giảm nào trước đó.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-6 py-2 border border-[#232B36] rounded-lg text-body-sm font-semibold hover:bg-surface-container-high transition-colors">Chi tiết</button>
+<button class="px-6 py-2 bg-primary-container text-on-primary-container rounded-lg text-body-sm font-bold shadow-lg shadow-primary-container/10 active:scale-95 transition-all">Ghi vào sổ lệnh</button>
+</div>
+</div>
+<!-- Signal Card 5 -->
+<div class="bg-[#151A21] border border-[#232B36] rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-6 hover:border-primary/40 transition-colors group">
+<div class="flex-1 space-y-3">
+<div class="flex items-center gap-4">
+<span class="px-3 py-1 bg-red-500/10 text-red-400 text-label-xs font-bold rounded-full border border-red-500/20">BÁN</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-md text-headline-md tracking-tight">VNM</span>
+<span class="text-body-sm text-on-surface-variant">Vinamilk</span>
+</div>
+<div class="h-4 w-px bg-outline-variant/30"></div>
+<span class="font-mono-data text-title-sm tabular-nums text-on-surface">67,200 <span class="text-[12px] font-normal text-on-surface-variant">VND</span></span>
+</div>
+<div class="flex flex-wrap items-center gap-x-6 gap-y-1">
+<span class="text-body-sm text-primary font-bold">RSI Quá mua</span>
+<div class="text-body-sm text-on-surface-variant/80">
+                            Cắt lỗ: <span class="text-on-surface font-mono-data tabular-nums">68,500</span> · 
+                            Mục tiêu: <span class="text-error font-mono-data tabular-nums">64,000</span> · 
+                            Độ tin cậy: <span class="text-secondary font-bold">Trung bình</span>
+</div>
+</div>
+<p class="text-body-sm text-on-surface-variant leading-relaxed">RSI chạm ngưỡng 78 đồng thời gặp kháng cự mạnh tại vùng đỉnh cũ. Phân kỳ âm bắt đầu xuất hiện.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-6 py-2 border border-[#232B36] rounded-lg text-body-sm font-semibold hover:bg-surface-container-high transition-colors">Chi tiết</button>
+<button class="px-6 py-2 bg-primary-container text-on-primary-container rounded-lg text-body-sm font-bold shadow-lg shadow-primary-container/10 active:scale-95 transition-all">Ghi vào sổ lệnh</button>
+</div>
+</div>
+<!-- Footer Spacing -->
+<div class="h-12"></div>
+</div>
+<!-- Sticky Footer -->
+<footer class="fixed bottom-0 right-0 w-[calc(100%-240px)] py-2 px-4 flex justify-end items-center bg-surface-container-lowest border-t border-outline-variant z-10">
+<span class="font-label-xs text-label-xs text-on-surface-variant">Công cụ phân tích, không phải lời khuyên đầu tư. © 2024 Trading Terminal</span>
+</footer>
+</main>
+<script>
+        // Micro-interaction for buttons
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('mousedown', () => {
+                btn.style.transform = 'scale(0.97)';
+            });
+            btn.addEventListener('mouseup', () => {
+                btn.style.transform = 'scale(1)';
+            });
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'scale(1)';
+            });
+        });
+
+        // Simple Signal Filter Logic (Simulation)
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-primary-container', 'text-on-primary-container', 'font-bold');
+                    b.classList.add('text-on-surface-variant');
+                });
+                this.classList.add('bg-primary-container', 'text-on-primary-container', 'font-bold');
+                this.classList.remove('text-on-surface-variant');
+            });
+        });
+    </script>
+</body></html>

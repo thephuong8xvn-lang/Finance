@@ -1,0 +1,8 @@
+# Python data engine — Phase 1 (ingestion vnstock)
+vnstock>=3.2.0
+requests>=2.31
+python-dotenv>=1.0
+# Phase 3 (P3.4 ML dự báo xu hướng)
+scikit-learn>=1.5
+joblib>=1.4
+# pandas + numpy đi kèm vnstock

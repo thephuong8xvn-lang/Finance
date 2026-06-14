@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Trading Terminal - Bảng giá</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-lowest": "#0c0e15",
+                    "tertiary-fixed": "#ffdbcb",
+                    "on-surface": "#e1e2ed",
+                    "surface-tint": "#b2c5ff",
+                    "primary-fixed": "#dae2ff",
+                    "on-error": "#690005",
+                    "error": "#ffb4ab",
+                    "surface-dim": "#11131b",
+                    "secondary-fixed-dim": "#c2c7d0",
+                    "on-surface-variant": "#c2c6d7",
+                    "on-secondary": "#2c3138",
+                    "surface-container-high": "#272a32",
+                    "inverse-primary": "#0055d3",
+                    "on-secondary-container": "#b1b5bf",
+                    "on-primary-fixed-variant": "#0040a1",
+                    "inverse-surface": "#e1e2ed",
+                    "primary": "#b2c5ff",
+                    "tertiary-fixed-dim": "#ffb692",
+                    "background": "#11131b",
+                    "on-tertiary-fixed": "#341100",
+                    "on-primary-container": "#000417",
+                    "on-error-container": "#ffdad6",
+                    "surface-container": "#1d1f27",
+                    "tertiary-container": "#c65400",
+                    "primary-fixed-dim": "#b2c5ff",
+                    "on-tertiary-fixed-variant": "#793100",
+                    "secondary-container": "#42474f",
+                    "primary-container": "#2e6ff2",
+                    "surface-bright": "#373941",
+                    "outline": "#8c90a0",
+                    "inverse-on-surface": "#2e3038",
+                    "tertiary": "#ffb692",
+                    "surface": "#11131b",
+                    "on-tertiary": "#552000",
+                    "surface-container-low": "#191b23",
+                    "secondary-fixed": "#dee2ec",
+                    "error-container": "#93000a",
+                    "on-secondary-fixed-variant": "#42474f",
+                    "surface-container-highest": "#32343d",
+                    "on-secondary-fixed": "#171c23",
+                    "outline-variant": "#424654",
+                    "surface-variant": "#32343d",
+                    "on-background": "#e1e2ed",
+                    "on-primary": "#002b73",
+                    "on-primary-fixed": "#001848",
+                    "secondary": "#c2c7d0",
+                    "on-tertiary-container": "#0e0200",
+                    // Brand semantic colors
+                    "stock-up": "#22C55E",
+                    "stock-down": "#EF4444",
+                    "stock-ref": "#EAB308",
+                    "stock-ceil": "#C084FC",
+                    "stock-floor": "#22D3EE"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sidebar_width": "240px",
+                    "container_padding": "24px",
+                    "component_gap": "12px",
+                    "topbar_height": "56px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "body-sm": ["Be Vietnam Pro"],
+                    "mono-data": ["Be Vietnam Pro"],
+                    "label-xs": ["Be Vietnam Pro"],
+                    "display-lg": ["Be Vietnam Pro"],
+                    "body-md": ["Be Vietnam Pro"],
+                    "headline-md": ["Be Vietnam Pro"],
+                    "title-sm": ["Be Vietnam Pro"]
+            },
+            "fontSize": {
+                    "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}],
+                    "mono-data": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                    "label-xs": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "title-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Be Vietnam Pro', sans-serif; background-color: #0C0F14; }
+        .tabular-nums { font-variant-numeric: tabular-nums; }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; height: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #0c0e15; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #424654; border-radius: 2px; }
+        .table-row-hover:hover { background-color: #1C232C !important; }
+        .sticky-header { position: sticky; top: 0; z-index: 20; }
+    </style>
+</head>
+<body class="text-on-surface overflow-hidden">
+<!-- TopNavBar -->
+<header class="bg-surface-dim dark:bg-surface-dim text-primary dark:text-primary fixed top-0 w-full h-14 flex justify-between items-center px-gutter z-50 border-b border-outline-variant">
+<div class="flex items-center gap-8">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">Trading Terminal</span>
+<div class="hidden md:flex items-center bg-surface-container-highest px-3 py-1.5 rounded-lg border border-outline-variant w-80 group transition-all focus-within:border-primary">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm w-full placeholder:text-on-surface-variant ml-2" placeholder="Tìm kiếm mã chứng khoán..." type="text"/>
+<kbd class="text-[10px] bg-surface-container px-1.5 py-0.5 rounded text-on-surface-variant font-medium">Ctrl+K</kbd>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-highest p-2 rounded-full transition-colors">notifications</button>
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-highest p-2 rounded-full transition-colors">dark_mode</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant hover:scale-105 transition-transform cursor-pointer">
+<img alt="User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeSvwEt4HkckH8SlcDN241n01XBioBeXfHbFOl-ZNB38OASV-GHRLpIq0XTHCeLEmM2d5vQt0NcI5_0-HpFuY8UcZvbxGwY7tukduQ-keqXEC8DSv2o3H1nKA1NXGxw-oifm9N-FMli-w4e9fuxwNOjG_KUP6gDgUIdAPUHiRCZbRdKKzuULRMo8fHvQC-7jsBmNc1NJPt9RJXLb_svcNTWUnZXG16PY1AzLvrfxJa76so7WBJWCbqaAhfnMHhuSWtebbz6wSXVU0"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-60 pt-14 flex flex-col bg-surface-container-low dark:bg-surface-container-low border-r border-outline-variant z-40">
+<div class="px-4 py-4">
+<h2 class="font-title-sm text-title-sm text-primary">Terminal v1.0</h2>
+<p class="font-label-xs text-label-xs text-on-surface-variant uppercase tracking-wider opacity-60">Market Live</p>
+</div>
+<nav class="flex-1 px-2 space-y-1 overflow-y-auto custom-scrollbar">
+<!-- Navigation Items Mapping -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-xs text-label-xs text-on-surface-variant hover:bg-surface-container-high transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">home</span>
+                Trang chủ
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-xs text-label-xs bg-secondary-container text-on-secondary-container border-l-4 border-primary transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">grid_view</span>
+                Bảng giá
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-xs text-label-xs text-on-surface-variant hover:bg-surface-container-high transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">insights</span>
+                Tín hiệu
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-xs text-label-xs text-on-surface-variant hover:bg-surface-container-high transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">psychology</span>
+                Chiến lược
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-xs text-label-xs text-on-surface-variant hover:bg-surface-container-high transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">history</span>
+                Backtest
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-xs text-label-xs text-on-surface-variant hover:bg-surface-container-high transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">notifications_active</span>
+                Cảnh báo
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-xs text-label-xs text-on-surface-variant hover:bg-surface-container-high transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">list_alt</span>
+                Sổ lệnh
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg font-label-xs text-label-xs text-on-surface-variant hover:bg-surface-container-high transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[20px]">star</span>
+                Watchlist
+            </a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-60 pt-14 pb-10 h-screen overflow-y-auto bg-surface-container-lowest">
+<!-- Header Section -->
+<div class="px-gutter pt-6 flex flex-col gap-4">
+<!-- Top Banner -->
+<div class="inline-flex items-center bg-surface-container px-3 py-1 rounded-full border border-outline-variant w-fit">
+<span class="w-2 h-2 rounded-full bg-green-500 mr-2 animate-pulse"></span>
+<span class="font-label-xs text-label-xs text-on-surface-variant">Dữ liệu EOD · cập nhật 15h15</span>
+</div>
+<!-- Title & Filters -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<h1 class="font-headline-md text-headline-md text-on-surface">Bảng giá</h1>
+<div class="flex gap-2 bg-surface-container-low p-1 rounded-lg border border-outline-variant">
+<button class="px-4 py-1.5 rounded-md font-label-xs text-label-xs bg-primary-container text-on-primary-container transition-all">HOSE</button>
+<button class="px-4 py-1.5 rounded-md font-label-xs text-label-xs text-on-surface-variant hover:bg-surface-container-high transition-all">HNX</button>
+<button class="px-4 py-1.5 rounded-md font-label-xs text-label-xs text-on-surface-variant hover:bg-surface-container-high transition-all">UPCOM</button>
+<button class="px-4 py-1.5 rounded-md font-label-xs text-label-xs text-on-surface-variant hover:bg-surface-container-high transition-all">VN30</button>
+</div>
+</div>
+</div>
+<!-- High-Density Table Container -->
+<div class="px-gutter mt-6 overflow-x-auto custom-scrollbar">
+<div class="border border-outline-variant rounded-xl overflow-hidden bg-surface-container-low">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high text-on-surface-variant uppercase font-label-xs text-[10px] tracking-wider sticky-header shadow-sm">
+<th class="px-4 py-3 font-semibold border-r border-outline-variant w-24">Mã</th>
+<th class="px-2 py-3 font-semibold text-right text-stock-ref">TC</th>
+<th class="px-2 py-3 font-semibold text-right text-stock-ceil">Trần</th>
+<th class="px-2 py-3 font-semibold text-right text-stock-floor">Sàn</th>
+<th class="px-4 py-3 font-semibold text-right border-l border-outline-variant">Giá</th>
+<th class="px-4 py-3 font-semibold text-right">+/-%</th>
+<th class="px-4 py-3 font-semibold text-right border-l border-outline-variant">Khối lượng</th>
+<th class="px-4 py-3 font-semibold text-right">GTGD (Tỷ)</th>
+<th class="px-4 py-3 font-semibold text-right border-l border-outline-variant">NN Mua</th>
+<th class="px-4 py-3 font-semibold text-right">NN Bán</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant tabular-nums text-body-sm">
+<!-- Example Rows -->
+<script>
+                            const stocks = [
+                                { symbol: 'VNM', tc: '68.5', ceil: '73.2', floor: '63.8', price: '69.1', change: '+0.87', vol: '1,452,100', val: '100.4', nBuy: '120k', nSell: '45k', color: 'text-stock-up' },
+                                { symbol: 'HPG', tc: '29.2', ceil: '31.2', floor: '27.2', price: '29.2', change: '0.00', vol: '12,840,500', val: '374.2', nBuy: '500k', nSell: '620k', color: 'text-stock-ref' },
+                                { symbol: 'SSI', tc: '34.5', ceil: '36.9', floor: '32.1', price: '36.9', change: '+6.95', vol: '25,410,200', val: '881.5', nBuy: '1.2M', nSell: '300k', color: 'text-stock-ceil' },
+                                { symbol: 'FPT', tc: '124.5', ceil: '133.2', floor: '115.8', price: '126.3', change: '+1.44', vol: '2,104,300', val: '265.8', nBuy: '210k', nSell: '150k', color: 'text-stock-up' },
+                                { symbol: 'MWG', tc: '62.1', ceil: '66.4', floor: '57.8', price: '61.2', change: '-1.45', vol: '4,850,200', val: '298.1', nBuy: '45k', nSell: '180k', color: 'text-stock-down' },
+                                { symbol: 'VCB', tc: '91.2', ceil: '97.5', floor: '84.9', price: '92.5', change: '+1.42', vol: '840,200', val: '77.8', nBuy: '20k', nSell: '12k', color: 'text-stock-up' },
+                                { symbol: 'VIC', tc: '45.8', ceil: '49.0', floor: '42.6', price: '45.2', change: '-1.31', vol: '3,105,600', val: '140.3', nBuy: '100k', nSell: '250k', color: 'text-stock-down' },
+                                { symbol: 'VRE', tc: '24.1', ceil: '25.7', floor: '22.5', price: '22.5', change: '-6.64', vol: '6,450,100', val: '145.2', nBuy: '15k', nSell: '500k', color: 'text-stock-floor' },
+                                { symbol: 'GAS', tc: '78.5', ceil: '84.0', floor: '73.0', price: '78.5', change: '0.00', vol: '420,100', val: '32.9', nBuy: '5k', nSell: '2k', color: 'text-stock-ref' },
+                                { symbol: 'BID', tc: '49.2', ceil: '52.6', floor: '45.8', price: '49.8', change: '+1.22', vol: '1,200,400', val: '59.7', nBuy: '85k', nSell: '40k', color: 'text-stock-up' },
+                                { symbol: 'TCB', tc: '48.5', ceil: '51.8', floor: '45.2', price: '49.1', change: '+1.23', vol: '5,840,200', val: '286.4', nBuy: '210k', nSell: '95k', color: 'text-stock-up' },
+                                { symbol: 'MBB', tc: '22.4', ceil: '23.9', floor: '20.9', price: '22.4', change: '0.00', vol: '8,420,100', val: '188.2', nBuy: '150k', nSell: '120k', color: 'text-stock-ref' },
+                                { symbol: 'HDB', tc: '23.5', ceil: '25.1', floor: '21.9', price: '23.8', change: '+1.28', vol: '4,105,400', val: '97.6', nBuy: '60k', nSell: '45k', color: 'text-stock-up' },
+                                { symbol: 'GVR', tc: '32.1', ceil: '34.3', floor: '29.9', price: '31.5', change: '-1.87', vol: '2,840,200', val: '89.5', nBuy: '30k', nSell: '110k', color: 'text-stock-down' },
+                                { symbol: 'PLX', tc: '38.2', ceil: '40.8', floor: '35.6', price: '38.4', change: '+0.52', vol: '1,105,200', val: '42.4', nBuy: '15k', nSell: '10k', color: 'text-stock-up' }
+                            ];
+
+                            const tbody = document.currentScript.parentElement;
+                            stocks.forEach(stock => {
+                                const row = document.createElement('tr');
+                                row.className = 'table-row-hover group transition-colors border-outline-variant';
+                                const changeIcon = stock.change.startsWith('+') ? '▲' : (stock.change === '0.00' ? '' : '▼');
+                                
+                                row.innerHTML = `
+                                    <td class="px-4 py-2 font-semibold text-on-surface flex items-center gap-2 group/sym border-r border-outline-variant/30">
+                                        <span class="material-symbols-outlined text-[16px] opacity-0 group-hover:opacity-100 cursor-pointer hover:text-primary transition-opacity" data-weight="fill">star</span>
+                                        ${stock.symbol}
+                                    </td>
+                                    <td class="px-2 py-2 text-right text-stock-ref font-medium">${stock.tc}</td>
+                                    <td class="px-2 py-2 text-right text-stock-ceil font-medium">${stock.ceil}</td>
+                                    <td class="px-2 py-2 text-right text-stock-floor font-medium">${stock.floor}</td>
+                                    <td class="px-4 py-2 text-right font-bold border-l border-outline-variant/30 ${stock.color}">${stock.price}</td>
+                                    <td class="px-4 py-2 text-right font-medium ${stock.color}">${changeIcon} ${stock.change}%</td>
+                                    <td class="px-4 py-2 text-right text-on-surface-variant border-l border-outline-variant/30">${stock.vol}</td>
+                                    <td class="px-4 py-2 text-right text-on-surface-variant">${stock.val}</td>
+                                    <td class="px-4 py-2 text-right text-stock-up border-l border-outline-variant/30">${stock.nBuy}</td>
+                                    <td class="px-4 py-2 text-right text-stock-down">${stock.nSell}</td>
+                                `;
+                                tbody.appendChild(row);
+                            });
+                        </script>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Footer -->
+<footer class="fixed bottom-0 right-0 w-[calc(100%-240px)] py-2 px-4 flex justify-between items-center z-50 bg-surface-container-lowest dark:bg-surface-container-lowest border-t border-outline-variant">
+<div class="flex gap-4">
+<span class="font-label-xs text-label-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] text-stock-up">trending_up</span>
+                    HOSE: 1,250.45 (+1.2%)
+                </span>
+<span class="font-label-xs text-label-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] text-stock-down">trending_down</span>
+                    HNX: 235.12 (-0.4%)
+                </span>
+</div>
+<p class="font-label-xs text-label-xs text-on-surface-variant opacity-60">Công cụ phân tích, không phải lời khuyên đầu tư.</p>
+</footer>
+</main>
+<script>
+        // Micro-interactions
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === 'k') {
+                e.preventDefault();
+                document.querySelector('input').focus();
+            }
+        });
+    </script>
+</body></html>

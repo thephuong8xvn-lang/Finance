@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="vi"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Trading Terminal - VNM Detail</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100;300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "surface-tint": "#b2c5ff",
+                "error-container": "#93000a",
+                "surface": "#11131b",
+                "on-primary-fixed-variant": "#0040a1",
+                "on-tertiary": "#552000",
+                "outline-variant": "#424654",
+                "error": "#ffb4ab",
+                "surface-container-highest": "#32343d",
+                "primary-container": "#2e6ff2",
+                "on-error-container": "#ffdad6",
+                "on-tertiary-fixed-variant": "#793100",
+                "secondary-fixed-dim": "#c2c7d0",
+                "surface-container-low": "#191b23",
+                "secondary": "#c2c7d0",
+                "on-primary": "#002b73",
+                "on-secondary-fixed": "#171c23",
+                "tertiary-container": "#c65400",
+                "primary": "#b2c5ff",
+                "on-secondary": "#2c3138",
+                "primary-fixed": "#dae2ff",
+                "inverse-surface": "#e1e2ed",
+                "on-secondary-fixed-variant": "#42474f",
+                "on-background": "#e1e2ed",
+                "inverse-primary": "#0055d3",
+                "surface-container-high": "#272a32",
+                "background": "#11131b",
+                "on-tertiary-fixed": "#341100",
+                "on-tertiary-container": "#0e0200",
+                "tertiary-fixed-dim": "#ffb692",
+                "secondary-fixed": "#dee2ec",
+                "on-primary-fixed": "#001848",
+                "secondary-container": "#42474f",
+                "outline": "#8c90a0",
+                "primary-fixed-dim": "#b2c5ff",
+                "surface-dim": "#11131b",
+                "on-surface-variant": "#c2c6d7",
+                "on-surface": "#e1e2ed",
+                "inverse-on-surface": "#2e3038",
+                "surface-bright": "#373941",
+                "on-error": "#690005",
+                "surface-container-lowest": "#0c0e15",
+                "surface-container": "#1d1f27",
+                "tertiary-fixed": "#ffdbcb",
+                "surface-variant": "#32343d",
+                "tertiary": "#ffb692",
+                "on-primary-container": "#000417",
+                "on-secondary-container": "#b1b5bf",
+                "trading-green": "#22C55E",
+                "trading-red": "#EF4444",
+                "trading-yellow": "#EAB308",
+                "workspace-border": "#232B36"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px",
+                "trading": "10px"
+            },
+            "spacing": {
+                "sidebar_width": "240px",
+                "topbar_height": "56px",
+                "component_gap": "12px",
+                "gutter": "16px",
+                "container_padding": "24px"
+            },
+            "fontFamily": {
+                "body-md": ["Be Vietnam Pro"],
+                "title-sm": ["Be Vietnam Pro"],
+                "mono-data": ["Be Vietnam Pro"],
+                "headline-md": ["Be Vietnam Pro"],
+                "label-xs": ["Be Vietnam Pro"],
+                "display-lg": ["Be Vietnam Pro"],
+                "body-sm": ["Be Vietnam Pro"]
+            },
+            "fontSize": {
+                "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                "title-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                "mono-data": ["14px", {"lineHeight": "20px", "fontWeight": "500"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                "label-xs": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "body-sm": ["13px", {"lineHeight": "18px", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: #0C0F14;
+            color: #e1e2ed;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            overflow: hidden;
+        }
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #232B36;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #424654;
+        }
+        .chart-grid {
+            background-image: 
+                linear-gradient(to right, rgba(35, 43, 54, 0.5) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(35, 43, 54, 0.5) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+    </style>
+</head>
+<body class="h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="bg-surface-dim border-b border-outline-variant flex justify-between items-center px-gutter w-full h-14 fixed top-0 z-50">
+<div class="flex items-center gap-4">
+<span class="font-headline-md text-headline-md font-bold text-on-surface">Trading Terminal</span>
+<div class="relative ml-4">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="bg-surface-container-lowest border border-outline-variant rounded-lg pl-10 pr-4 py-1.5 text-body-sm w-64 focus:outline-none focus:border-primary transition-all" placeholder="Tìm mã CK..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-surface-container-highest rounded-full transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<button class="p-2 hover:bg-surface-container-highest rounded-full transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">dark_mode</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant cursor-pointer">
+<img alt="User Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6txHvC3H1hAGQoK9qNHpfZ6G7wGfJk2xq7qZKwd2dr_svQL2QH1Xg_7BeRN4T1RSiVkSojOi0yeIjmc1jiCMhzJQkiND03F8sLzewGfgK30d1MccBFhS_CN1UyhPRlxGtf7GPvPYcd9mVXjDbNPusdojcVgGoE3vjgsNMXbmFSZ2TgiKODrCm3p0DUg5fszK0uakLdiyYifeQbd3gwE4KofMf1hL2XlkoaKlS51HPUNLKoCx5xA_56URbk-B3SXnToanluKa3YR8"/>
+</div>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-screen w-60 pt-14 flex flex-col bg-surface-container-low border-r border-outline-variant z-40">
+<div class="px-6 py-4">
+<h2 class="font-title-sm text-title-sm text-primary">Terminal v1.0</h2>
+<p class="font-label-xs text-label-xs text-on-surface-variant opacity-70">Market Live</p>
+</div>
+<nav class="flex-1 px-3 space-y-1 mt-2">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all font-label-xs text-label-xs" href="#">
+<span class="material-symbols-outlined">home</span> Trang chủ
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-secondary-container text-on-secondary-container border-l-4 border-primary transition-all font-label-xs text-label-xs" href="#">
+<span class="material-symbols-outlined">grid_view</span> Bảng giá
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all font-label-xs text-label-xs" href="#">
+<span class="material-symbols-outlined">insights</span> Tín hiệu
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all font-label-xs text-label-xs" href="#">
+<span class="material-symbols-outlined">psychology</span> Chiến lược
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all font-label-xs text-label-xs" href="#">
+<span class="material-symbols-outlined">history</span> Backtest
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all font-label-xs text-label-xs" href="#">
+<span class="material-symbols-outlined">notifications_active</span> Cảnh báo
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all font-label-xs text-label-xs" href="#">
+<span class="material-symbols-outlined">list_alt</span> Sổ lệnh
+            </a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high transition-all font-label-xs text-label-xs" href="#">
+<span class="material-symbols-outlined">star</span> Watchlist
+            </a>
+</nav>
+</aside>
+<!-- Main Workspace -->
+<main class="ml-60 mt-14 flex-1 flex flex-col h-[calc(100vh-56px)] bg-[#0C0F14]">
+<!-- Detail Header -->
+<div class="px-6 py-4 flex flex-col gap-2 bg-[#151A21] border-b border-workspace-border">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<button class="p-1 hover:bg-surface-container-highest rounded-lg transition-colors">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<div>
+<h1 class="font-title-sm text-title-sm text-on-surface flex items-center gap-2">
+                            VNM <span class="text-on-surface-variant font-normal opacity-60">·</span> CTCP Sữa Việt Nam <span class="text-on-surface-variant font-normal opacity-60">·</span> HOSE
+                        </h1>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-2 px-3 py-1.5 bg-surface-container-high rounded-lg hover:bg-surface-container-highest transition-all border border-outline-variant">
+<span class="material-symbols-outlined text-trading-yellow" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-xs text-label-xs">Theo dõi</span>
+</button>
+<button class="p-2 bg-surface-container-high rounded-lg hover:bg-surface-container-highest border border-outline-variant">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<button class="ml-2 px-6 py-1.5 bg-primary-container text-on-primary-container rounded-lg font-bold hover:scale-[0.98] transition-transform">
+                        MUA
+                    </button>
+</div>
+</div>
+<!-- Price Area -->
+<div class="flex items-end gap-6">
+<div class="flex items-baseline gap-3">
+<span class="font-display-lg text-display-lg text-trading-green tabular-nums">61.50</span>
+<span class="font-title-sm text-title-sm text-trading-green tabular-nums">▲ +1.50 (+2,5%)</span>
+</div>
+<div class="flex items-center gap-4 pb-1">
+<div class="flex flex-col">
+<span class="text-[10px] text-[#97A1B0] uppercase font-bold tracking-wider">Tham chiếu</span>
+<span class="font-mono-data text-mono-data text-on-surface tabular-nums">60.0</span>
+</div>
+<div class="w-px h-6 bg-workspace-border"></div>
+<div class="flex flex-col text-trading-red">
+<span class="text-[10px] text-[#97A1B0] uppercase font-bold tracking-wider">Trần/Sàn</span>
+<span class="font-mono-data text-mono-data tabular-nums">64.2 / 55.8</span>
+</div>
+<div class="w-px h-6 bg-workspace-border"></div>
+<div class="flex flex-col">
+<span class="text-[10px] text-[#97A1B0] uppercase font-bold tracking-wider">Khối lượng</span>
+<span class="font-mono-data text-mono-data text-on-surface tabular-nums">1,2tr</span>
+</div>
+<div class="w-px h-6 bg-workspace-border"></div>
+<div class="flex flex-col">
+<span class="text-[10px] text-[#97A1B0] uppercase font-bold tracking-wider">GTGD</span>
+<span class="font-mono-data text-mono-data text-on-surface tabular-nums">73 tỷ</span>
+</div>
+<div class="w-px h-6 bg-workspace-border"></div>
+<div class="flex flex-col">
+<span class="text-[10px] text-[#97A1B0] uppercase font-bold tracking-wider">Vốn hóa</span>
+<span class="font-mono-data text-mono-data text-on-surface tabular-nums">128 nghìn tỷ</span>
+</div>
+</div>
+</div>
+</div>
+<!-- System Tabs -->
+<div class="flex bg-[#151A21] border-b border-workspace-border px-6">
+<button class="px-6 py-3 font-label-xs text-label-xs border-b-2 border-primary text-primary transition-all">BIỂU ĐỒ</button>
+<button class="px-6 py-3 font-label-xs text-label-xs border-b-2 border-transparent text-on-surface-variant hover:text-on-surface transition-all">CHỈ BÁO</button>
+<button class="px-6 py-3 font-label-xs text-label-xs border-b-2 border-transparent text-on-surface-variant hover:text-on-surface transition-all">CƠ BẢN</button>
+<button class="px-6 py-3 font-label-xs text-label-xs border-b-2 border-transparent text-on-surface-variant hover:text-on-surface transition-all">TÍN HIỆU</button>
+<button class="px-6 py-3 font-label-xs text-label-xs border-b-2 border-transparent text-on-surface-variant hover:text-on-surface transition-all">KHỐI NGOẠI</button>
+</div>
+<!-- Main Content Area -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Chart Side -->
+<div class="flex-1 relative bg-[#0C0F14] chart-grid flex flex-col">
+<!-- TradingView Simulation -->
+<div class="absolute inset-0 pointer-events-none p-4 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<div class="bg-surface-container-high/80 backdrop-blur-md px-3 py-1.5 rounded border border-workspace-border">
+<span class="text-[11px] font-bold text-on-surface">VNM · 1H · HOSE</span>
+<div class="flex gap-2 mt-1">
+<span class="text-[10px] text-trading-green">O: 60.5</span>
+<span class="text-[10px] text-trading-green">H: 62.1</span>
+<span class="text-[10px] text-trading-red">L: 60.2</span>
+<span class="text-[10px] text-on-surface">C: 61.5</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Custom SVG Candles Mockup -->
+<div class="flex-1 flex items-center justify-center">
+<div class="w-full h-full relative overflow-hidden">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 1000 500">
+<!-- Placeholder Candles -->
+<rect fill="#EF4444" height="80" opacity="0.8" width="8" x="50" y="300"></rect>
+<line stroke="#EF4444" x1="54" x2="54" y1="280" y2="400"></line>
+<rect fill="#EF4444" height="40" opacity="0.8" width="8" x="70" y="320"></rect>
+<line stroke="#EF4444" x1="74" x2="74" y1="310" y2="370"></line>
+<rect fill="#22C55E" height="60" opacity="0.8" width="8" x="90" y="280"></rect>
+<line stroke="#22C55E" x1="94" x2="94" y1="260" y2="360"></line>
+<rect fill="#22C55E" height="40" opacity="0.8" width="8" x="110" y="240"></rect>
+<line stroke="#22C55E" x1="114" x2="114" y1="220" y2="290"></line>
+<rect fill="#EF4444" height="20" opacity="0.8" width="8" x="130" y="250"></rect>
+<line stroke="#EF4444" x1="134" x2="134" y1="230" y2="280"></line>
+<!-- More spread candles -->
+<g transform="translate(100, -20)">
+<rect fill="#22C55E" height="40" opacity="0.8" width="8" x="50" y="300"></rect>
+<rect fill="#22C55E" height="60" opacity="0.8" width="8" x="70" y="280"></rect>
+<rect fill="#EF4444" height="30" opacity="0.8" width="8" x="90" y="260"></rect>
+<rect fill="#22C55E" height="50" opacity="0.8" width="8" x="110" y="270"></rect>
+</g>
+<!-- Volume bars at bottom -->
+<rect fill="#EF4444" height="40" opacity="0.3" width="10" x="0" y="450"></rect>
+<rect fill="#EF4444" height="30" opacity="0.3" width="10" x="15" y="450"></rect>
+<rect fill="#22C55E" height="50" opacity="0.3" width="10" x="30" y="450"></rect>
+<rect fill="#22C55E" height="45" opacity="0.3" width="10" x="45" y="450"></rect>
+</svg>
+</div>
+</div>
+<!-- Chart Toolbar -->
+<div class="h-10 bg-[#151A21] border-t border-workspace-border flex items-center px-4 gap-4">
+<span class="text-[10px] text-on-surface-variant">1m</span>
+<span class="text-[10px] text-on-surface-variant">5m</span>
+<span class="text-[10px] text-on-surface-variant font-bold text-primary">1H</span>
+<span class="text-[10px] text-on-surface-variant">1D</span>
+<div class="w-px h-4 bg-workspace-border"></div>
+<span class="material-symbols-outlined text-sm text-on-surface-variant">show_chart</span>
+<span class="material-symbols-outlined text-sm text-on-surface-variant">brush</span>
+<span class="material-symbols-outlined text-sm text-on-surface-variant">text_fields</span>
+</div>
+</div>
+<!-- Indicator Sidebar -->
+<div class="w-80 bg-[#151A21] border-l border-workspace-border p-4 flex flex-col gap-3 overflow-y-auto custom-scrollbar">
+<h3 class="font-label-xs text-label-xs text-[#97A1B0] uppercase tracking-widest mb-1">Chỉ báo kỹ thuật</h3>
+<!-- Moving Averages -->
+<div class="bg-[#1C232C] border border-workspace-border p-3 rounded-trading flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<span class="text-[11px] font-bold text-primary">MA TREND</span>
+<span class="material-symbols-outlined text-sm text-on-surface-variant">settings</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span class="text-on-surface-variant">MA20</span>
+<span class="font-mono-data tabular-nums text-on-surface">59.85</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span class="text-on-surface-variant">MA50</span>
+<span class="font-mono-data tabular-nums text-on-surface">60.20</span>
+</div>
+<div class="flex justify-between text-body-sm">
+<span class="text-on-surface-variant">MA200</span>
+<span class="font-mono-data tabular-nums text-on-surface">62.45</span>
+</div>
+</div>
+<!-- RSI -->
+<div class="bg-[#1C232C] border border-workspace-border p-3 rounded-trading flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<span class="text-[11px] font-bold text-primary">RSI (14)</span>
+<span class="px-2 py-0.5 bg-trading-yellow/10 text-trading-yellow text-[9px] rounded font-bold uppercase">Quá bán</span>
+</div>
+<div class="flex justify-between items-baseline">
+<span class="text-display-lg text-2xl font-mono-data tabular-nums text-on-surface">28.4</span>
+<div class="w-24 h-1 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="bg-trading-yellow h-full" style="width: 28%"></div>
+</div>
+</div>
+</div>
+<!-- MACD -->
+<div class="bg-[#1C232C] border border-workspace-border p-3 rounded-trading flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<span class="text-[11px] font-bold text-primary">MACD</span>
+<span class="text-[10px] text-trading-green font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">trending_up</span> Cắt lên
+                        </span>
+</div>
+<div class="grid grid-cols-2 gap-2 text-[11px]">
+<div class="flex flex-col">
+<span class="text-on-surface-variant">MACD Line</span>
+<span class="font-mono-data tabular-nums text-on-surface">0.45</span>
+</div>
+<div class="flex flex-col">
+<span class="text-on-surface-variant">Signal</span>
+<span class="font-mono-data tabular-nums text-on-surface">0.40</span>
+</div>
+</div>
+</div>
+<!-- Bollinger Bands -->
+<div class="bg-[#1C232C] border border-workspace-border p-3 rounded-trading flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<span class="text-[11px] font-bold text-primary">BOLLINGER BANDS</span>
+</div>
+<p class="text-[11px] text-on-surface-variant leading-relaxed">
+                        Giá đang bám sát dải dưới, xu hướng nén chặt báo hiệu chuẩn bị có biến động mạnh.
+                    </p>
+</div>
+<!-- Quick Stats -->
+<div class="mt-2 space-y-3">
+<div class="flex justify-between border-b border-workspace-border pb-2">
+<span class="text-body-sm text-on-surface-variant">EPS</span>
+<span class="text-body-sm text-on-surface tabular-nums">4,250</span>
+</div>
+<div class="flex justify-between border-b border-workspace-border pb-2">
+<span class="text-body-sm text-on-surface-variant">P/E</span>
+<span class="text-body-sm text-on-surface tabular-nums">14.4</span>
+</div>
+<div class="flex justify-between border-b border-workspace-border pb-2">
+<span class="text-body-sm text-on-surface-variant">ROE</span>
+<span class="text-body-sm text-on-surface tabular-nums">28.5%</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="fixed bottom-0 right-0 w-[calc(100%-240px)] py-2 px-4 flex justify-between items-center z-10 bg-surface-container-lowest border-t border-outline-variant">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1.5">
+<div class="w-2 h-2 rounded-full bg-trading-green"></div>
+<span class="text-[10px] text-on-surface-variant">Kết nối máy chủ: Ổn định</span>
+</div>
+<div class="w-px h-3 bg-workspace-border"></div>
+<span class="text-[10px] text-on-surface-variant font-mono-data">UTC+7 14:35:12</span>
+</div>
+<div class="font-label-xs text-label-xs text-on-surface-variant">
+            Công cụ phân tích, không phải lời khuyên đầu tư.
+        </div>
+</footer>
+<script>
+        // Micro-interactions and simulation logic
+        document.addEventListener('DOMContentLoaded', () => {
+            // Price fluctuation simulation
+            const priceEl = document.querySelector('.text-display-lg');
+            const changeEl = document.querySelector('.text-trading-green.text-title-sm');
+            
+            setInterval(() => {
+                const currentPrice = parseFloat(priceEl.textContent);
+                const noise = (Math.random() - 0.5) * 0.05;
+                const newPrice = (currentPrice + noise).toFixed(2);
+                priceEl.textContent = newPrice;
+                
+                // Color flash effect
+                priceEl.classList.remove('text-trading-green', 'text-trading-red');
+                if (noise > 0) {
+                    priceEl.classList.add('text-trading-green');
+                } else {
+                    priceEl.classList.add('text-trading-red');
+                }
+            }, 3000);
+
+            // Tab switching visual effect
+            const tabs = document.querySelectorAll('button[class*="border-b-2"]');
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    tabs.forEach(t => {
+                        t.classList.remove('border-primary', 'text-primary');
+                        t.classList.add('border-transparent', 'text-on-surface-variant');
+                    });
+                    tab.classList.add('border-primary', 'text-primary');
+                    tab.classList.remove('border-transparent', 'text-on-surface-variant');
+                });
+            });
+        });
+    </script>
+</body></html>
